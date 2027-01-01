@@ -20,6 +20,10 @@ const asks=/\b(?:send|tell|enter|give|forward|read|share|confirm|verify|reply|ty
 const secrets=/\b(?:otp|one[ -]time (?:password|pin|code|passcode)|(?:verification|security|sms|access|login|authentication|6[ -]digit|confirmation|whatsapp|google) (?:number|pin|code)|code (?:de |d)?(?:validation|verification|securite|acces|connexion|confirmation)|pin|tan|passcode|password\w*|c[o0]ntrasena\w*|codigo (?:sms|de acceso|de seguridad|de verificacion|de confirmacion)|mot de passe|passwort\w*|(?:sicherheits|bestatigungs|verifizierungs|sms)[ -]?code|cvv|cvc|card (?:number|details|information)|datos (?:bancarios|de (?:tu |la )?tarjeta)|coordonnees bancaires|kartendaten|kreditkarten\w*|numero de carte|recovery phrase|seed phrase|social security number|passport (?:scan|photo)|kimlik (?:resm\w*|gorsel\w*)|foto de tu dni)\b/;
 const pressure=/\b(?:immediately|urgente?|within \d+ (?:hours?|min\w*)|right now|urgent\w*|final (?:notice|warning)|expires? today|suspended|locked|suspendid\w*|bloque\w*|de inmediato|maintenant|immediatement|suspendu\w*|derniere relance|sofort|dringend|gesperrt|letzte (?:mahnung|warnung)|son ikaz|bugun son|kisitlanacak)\b/;
 const softUrgency=/\b(?:immediately|urgente?|within \d+ (?:hours?|min\w*)|right now|urgent\w*|de inmediato|maintenant|immediatement|sofort|dringend)\b/g;
+// Urgency with a request to call or reply is kept as a caution.
+const reachOut=/\b(?:call|ring|text|reply|get back|contact|llam\w*|contacta\w*|respond\w*|rappel\w*|contacte\w*|repond\w*|ruf\w*|melde\w*|antwort\w*)\b/;
+// Telling the reader to click or open something is a call to action, not a shared address.
+const clickCall=/\b(?:tikla\w*|(?:link|baglanti|adres|site)\w* (?:gir(?:in|iniz|ip|erek)?|ac(?:in|iniz|ip|arak)?|git(?:in|iniz)?)\b|click\w*|tap (?:here|the|on)|(?:open|follow) (?:the|this) link|haz clic|pulsa\w*|pincha\w*|cliqu\w*|klick\w*)\b/;
 const transfer=/\b(?:deposit|pay|wire|transfer|send|buy|purchase|top[ -]?up|enviar|envia\w*|paga\w*|abona\w*|transfie\w*|transferencia|virement|verse\w*|payez|paye|reglez|envoy\w*|uberweis\w*|zahl\w*|bezahl(?:en|e)?|schick\w*|sende\w*|gonder(?:in|ir|ebilir)?|yolla(?:yin|r)?|yatir(?:in|mani)?|ode(?:yin|melisin)?|aktar(?:in)?)\b/;
 const financial=/[$£€₺¥₹]|\b(?:usd|eur|gbp|tl|lira|bin lira|para|dolar|odeme\w*|money|bank transfer|funds|bill|fee\w*|cash|gift cards?|bitcoin|usdt|btc|crypto\w*|deposit|wallet|iban\w*|ammount|payment|dinero|transferencia|euros?|tasa\w*|tarifa\w*|pago|frais|argent|virement|paiement|geld|betrag|rechnung|uberweisung|gebuhr\w*)\b/;
 const service=/\b(?:bank\w*|account|parcel|package|delivery|customs|toll\w*|redelivery|tax refund|post office|amazon|netflix|paypal|banco|cuenta|colis|compte|banque|livraison|paquete|entrega|paket\w*|konto\w*|dhl|fedex|usps|ups|ptt|e-?devlet|kargo\w*|hgs|trafik ceza\w*|gonderi\w*|musteri hizmetleri|vergi iade\w*)\b/;
@@ -70,9 +74,9 @@ export function check(raw,weights){
  if(spam!==null&&spam>=.85&&active.length&&!warning.test(text)){
    hit(true,'stat');if((web&&action.test(s))||pay&&prize)high=true;
  }
- // Urgency alone, with no stated loss and no other sign, is part of everyday messages.
- if(!high&&tags.size===1&&tags.has('pressure')&&(core.level==='unclear'||!core.codes.includes('pressure'))&&!pressure.test(s.replace(softUrgency,' ')))tags.clear();
- // A link with no other sign is reported as a neutral notice, not as a warning.
- const only=tags.size===1&&tags.has('link');
+ // Urgency alone, with no stated loss, no request to get in touch and no other sign, is part of everyday messages.
+ if(!high&&tags.size===1&&tags.has('pressure')&&(core.level==='unclear'||!core.codes.includes('pressure'))&&!pressure.test(s.replace(softUrgency,' '))&&!reachOut.test(s))tags.clear();
+ // A shared or mentioned link with no other sign is a neutral notice. "Tıkla", "click here" keep the caution.
+ const only=tags.size===1&&tags.has('link')&&!clickCall.test(s);
  return {level:high?'high':only?'notice':tags.size?'caution':'unclear',codes:[...tags]};
 }
