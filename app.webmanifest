@@ -1,0 +1,10 @@
+{
+  "id": "./", "name": "DORİS · İçerik analizi", "short_name": "DORİS", "lang": "tr",
+  "description": "Mesajlarda dolandırıcılık, fotoğraf ve videolarda yapay zekâ üretimi işaretlerini ara.",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#f5f8ff", "theme_color": "#ffffff",
+  "icons": [
+    {"src": "./assets/icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "./assets/icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}

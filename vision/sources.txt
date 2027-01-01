@@ -1,0 +1,44 @@
+DORİS 6.0 • Sources and acknowledgements
+
+DORİS SMS classifier. Character TF-IDF with logistic regression.
+Almeida, T. and Hidalgo, J. (2011). SMS Spam Collection, UCI Machine Learning Repository.
+https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Data normalized, deduplicated and split, supplemented with 650 synthetic training examples.
+Only derived classifier parameters are used by the application. This is not a fraud probability.
+
+Image analysis • Deckard618/imdet • PE-Tiny and PE-Small
+https://huggingface.co/Deckard618/imdet
+Both models use the Apache 2.0 license. See tiny-license.txt and imdet-notice.txt.
+Unmodified ONNX files split into binary parts for delivery.
+DORİS uses a whole-image view, overlapping wide views for non-square photos and five detail views for photos with at least 320 pixels on each side and resizes each decoded video frame to 256 × 256.
+Photos: anti-aliased bilinear reduction to 256 × 256 with bounded working dimensions, fixed RGB inputs on both models. Standard mode compares repeated signals and consensus. Quick mode uses PE-Tiny alone. Per-model counts are overlapping views, not independent observations. The PE-Small download and inference are skipped for quick mode and video.
+Perception Encoder: The best visual embeddings are not at the output of the network, Bolya et al., 2025. https://arxiv.org/abs/2504.13181
+One model checks the primary video track. The provisional assessment uses eight samples across the track or the first twelve frames if seeking is unavailable. The final analysis covers every frame. Low-contrast results are withheld.
+Full results summarize model output over eight time intervals and compare luminance, motion, edge and flatness statistics. Identical input bytes can reuse the same prediction. Motion graphics and repeated model responses do not prove AI use.
+Optional structured generation declarations in common metadata formats are read locally and are not cryptographically verified. No inference about authenticity is made from missing metadata.
+Local C2PA support: limited JPEG APP11, PNG caBX and WebP C2PA manifest store parsing. Reads selected digitalSourceType action fields. Signature, credential trust, active claim and binding to this file are not verified. Entries may refer to past edits. No external manifest retrieval.
+https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html
+Thresholds describe model responses and do not estimate probabilities. The pipeline cannot identify the specific creator or tool.
+
+Test archive • 20 images and 10 silent 5-second excerpts. Full per-item attribution and changes: ../samples/p09/attribution.txt
+The source lookup is separate from the classifier. A color layout comparison may suggest a visually similar reference and does not establish provenance.
+
+ONNX Runtime Web 1.23.2 — Microsoft Corporation. MIT.
+https://github.com/microsoft/onnxruntime/tree/v1.23.2
+See ort-license.txt and ort-third-party.txt in this directory.
+
+Wikimedia Commons • CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Gray-Brown Tabby Cat, Miscellaneous contributor
+https://commons.wikimedia.org/wiki/File:Gray-Brown_Tabby_Cat.jpg
+AI-generated two-headed cat, ChatGPT
+https://commons.wikimedia.org/wiki/File:AI-generated_two-headed_cat.png
+Tiny Water Fall-HD, leeroy LIFEOFVIDS (8 s clip converted to silent MP4, 854 × 480)
+https://commons.wikimedia.org/wiki/File:Tiny_Water_Fall-HD.ogv
+
+Video demux and decoding • Mediabunny 1.66.8, Vanilagy and contributors.
+Unmodified mediabunny.min.mjs distribution. MPL 2.0 (mpl-2.0.txt).
+Source code included in the corresponding package:
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz
+https://github.com/Vanilagy/mediabunny

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'">
+<meta name="theme-color" content="#f5f8ff">
+<meta name="description" content="DORİS ile mesajlarda dolandırıcılık riskini, fotoğraf ve videolarda yapay üretim izlerini cihazında incele.">
+<title>DORİS · İçerik analizi</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="app.webmanifest?v=441">
+<link rel="stylesheet" href="design.css?v=61">
+<script type="module" src="doris-MC2EOAXJ.js"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+<a href="#analiz" class="brand"><img src="assets/logo.svg" alt="" width="36" height="41">DORİS</a>
+<nav id="nav"></nav>
+<div class="tools"><label class="languages"><span data-icon="globe"></span><b id="locale"></b><span data-icon="down"></span><select id="lang"></select></label><button id="theme" class="round"></button></div>
+</div></header>
+<main class="wrap">
+<noscript>JavaScript gereklidir. Please enable JavaScript.</noscript>
+<section id="home" hidden>
+<div class="hero">
+<div><h1 id="heading"></h1><p id="intro"></p></div>
+<div class="visual"><img src="assets/kalkan.webp" width="960" height="510" alt=""></div>
+</div>
+<div class="panel" id="panel">
+<div id="tabs"></div>
+<div class="pad">
+<div id="message">
+<div class="line"><label for="text" data-t="msg"></label><div class="tools">
+<button id="clear" class="text" hidden><span data-icon="close"></span><span data-t="clear"></span></button>
+<button id="paste" class="text"><span data-icon="paste"></span><span data-t="paste"></span></button></div></div>
+<div class="field">
+<textarea id="text" dir="auto" rows="4" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="redact count"></textarea>
+<div class="line"><span id="redact" data-t="redact"></span><span id="count"></span></div>
+</div>
+</div>
+<div id="media" hidden>
+<div id="pickBox">
+<label id="drop" for="file">
+<span class="pickTitle"><span data-icon="upload"></span><b id="pickLabel"></b></span>
+<input id="file" class="nativeFile" type="file" aria-describedby="types">
+<small id="types"></small>
+</label>
+<div class="chooserLine">
+<button id="deviceFiles" class="text" hidden><span data-icon="book"></span><span data-t="browse"></span></button>
+<button id="pastePhoto" class="text"><span data-icon="paste"></span><span data-t="pastePhoto"></span></button>
+<button class="text" id="helpButton" aria-expanded="false" aria-controls="pickerHelp"><span data-icon="help"></span><span data-t="pickerTitle"></span></button>
+</div>
+<div id="pasteArea" hidden><textarea rows="2" autocomplete="off" spellcheck="false" id="photoTarget"></textarea></div>
+<div id="pickerHelp" class="pickerHelp" hidden>
+<label for="otherFile" data-t="manualPicker"></label>
+<input id="otherFile" class="nativeFile" type="file">
+</div>
+<div id="openOutside">
+<p data-t="outside"></p>
+<div class="links">
+<button class="text" id="copyLink"><span data-icon="copy"></span><span data-t="copyLink"></span></button>
+<a class="text" id="launch" target="_blank" rel="noopener noreferrer external"><span data-icon="link"></span><span data-t="launch"></span></a>
+</div>
+<input id="pageLink" readonly hidden>
+</div>
+</div>
+<div id="preview" hidden><div id="player"></div><div class="line"><b id="filename" dir="auto"></b><button class="text" id="remove"><span data-icon="close"></span><span data-t="clear"></span></button></div></div>
+<div id="photoOptions" hidden>
+<label class="modelSwitch">
+<span class="modeCopy"><b data-t="dualMode"></b><small id="modeHelp"></small></span>
+<input id="dual" type="checkbox" role="switch" aria-describedby="modeHelp" checked>
+</label>
+</div>
+<div class="model"><small id="size"></small></div>
+<p class="note" id="info"></p>
+</div>
+<aside id="quick" role="status" aria-live="polite" aria-atomic="true" hidden>
+<span data-icon="scan"></span>
+<div><b data-t="preliminary"></b><strong id="earlyLevel"></strong><p id="earlyNote" data-t="earlyNote"></p></div>
+</aside>
+<div id="status" role="status"></div>
+<progress id="progress" hidden></progress>
+<small id="eta" hidden></small>
+<div class="bottom line">
+<div class="privacy"><span data-icon="lock"></span><span data-t="private"></span></div>
+<button class="primary" id="run"></button>
+</div>
+</div>
+</div>
+<section id="output" class="panel pad" hidden tabindex="-1" aria-live="polite"></section>
+<section id="examples">
+<div class="line"><h2 data-t="sample"></h2><button id="more" class="text"><span data-icon="refresh"></span><span data-t="more"></span></button></div>
+<div class="cards" id="cards"></div>
+<div id="collection"></div>
+</section>
+</section>
+<section id="other" hidden></section>
+</main>
+<footer class="wrap"><span>DORİS <span>6.1</span></span><a href="#rehber" data-t="method"></a><a href="#gizlilik" data-t="privacy"></a><a href="#kaynaklar" data-t="sources"></a></footer>
+<div id="toast" role="status" hidden></div>
+</body></html>
